@@ -165,46 +165,18 @@
     const products = [
       {
         id: 1, name: "Essential Oxford Shirt", category: "Clothing", price: 3490,
-        image: "https://images.unsplash.com/photo-1598033129183-c4f50c736f10?auto=format&fit=crop&w=900&q=80",
-        alt: "White Oxford shirt"
+        image
       },
       {
-        id: 2, name: "Classic Everyday Tee", category: "Clothing", price: 1890,
-        image: "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=900&q=80",
-        alt: "Classic neutral t-shirt"
-      },
-      {
-        id: 3, name: "Heritage Dress Watch", category: "Watches", price: 8990,
-        image: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=900&q=80",
-        alt: "Minimal wristwatch"
-      },
-      {
-        id: 4, name: "Midnight Chronograph", category: "Watches", price: 10990,
-        image: "https://images.unsplash.com/photo-1524805444758-089113d48a6d?auto=format&fit=crop&w=900&q=80",
-        alt: "Dark wristwatch"
-      },
-      {
-        id: 5, name: "Leather Fold Wallet", category: "Wallets", price: 2490,
-        image: "https://images.unsplash.com/photo-1627123424574-724758594e93?auto=format&fit=crop&w=900&q=80",
-        alt: "Leather wallet"
-      },
-      {
-        id: 6, name: "Minimal Card Holder", category: "Wallets", price: 1690,
-        image: "https://images.unsplash.com/photo-1622560480654-d96214fdc887?auto=format&fit=crop&w=900&q=80",
-        alt: "Compact card holder"
-      },
-      {
-        id: 7, name: "Everyday Leather Belt", category: "Accessories", price: 2190,
-        image: "https://images.unsplash.com/photo-1624222247344-550fb8d6b9f7?auto=format&fit=crop&w=900&q=80",
-        alt: "Leather belt"
-      },
-      {
-        id: 8, name: "Classic Aviator Shades", category: "Accessories", price: 2990,
-        image: "https://images.unsplash.com/photo-1511499767150-a48a237f0083?auto=format&fit=crop&w=900&q=80",
-        alt: "Aviator sunglasses"
-      }
-    ];
-
+        id: 2, name:{
+  id: "perfume-bundle-1",
+  name: "J. Perfume Bundle (Janan + Zarar + Free Essence)",
+  category: "Accessories",
+  price: 1500, // 
+  image: "./perfume-bundle.jpg", // 
+  description: "Buy 2 Get 1 Free bundle: Janan Gold Edition, Zarar For Men, and free Essence 100ml."
+        }
+          
     const cart = new Map();
     let activeCategory = "All";
 
