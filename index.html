@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Muzammil Collection — Everyday, Elevated</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root { color-scheme: light; }
+    html { scroll-behavior: smooth; }
+    body { font-family: "DM Sans", sans-serif; background: #faf9f6; color: #171714; }
+    .display-font { font-family: "Playfair Display", serif; }
+    .product-card { transition: transform .25s ease, box-shadow .25s ease; }
+    .product-card:hover { transform: translateY(-5px); box-shadow: 0 18px 40px rgba(20,20,20,.09); }
+    .drawer-backdrop { transition: opacity .25s ease; }
+    .drawer { transition: transform .3s ease; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    button:focus-visible, a:focus-visible { outline: 2px solid #b78c57; outline-offset: 3px; }
+  </style>
+</head>
+<body>
+  <header class="sticky top-0 z-30 border-b border-black/10 bg-[#faf9f6]/95 backdrop-blur">
+    <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-4">
+      <a href="#" class="display-font text-xl font-semibold tracking-wide">MUZAMMIL.</a>
+
+      <nav id="nav-categories" class="hidden items-center gap-6 text-sm md:flex">
+        <button type="button" data-nav-category="All" class="hover:text-[#b78c57]">All</button>
+        <button type="button" data-nav-category="Clothing" class="hover:text-[#b78c57]">Clothing</button>
+        <button type="button" data-nav-category="Watches" class="hover:text-[#b78c57]">Watches</button>
+        <button type="button" data-nav-category="Wallets" class="hover:text-[#b78c57]">Wallets</button>
+        <button type="button" data-nav-category="Accessories" class="hover:text-[#b78c57]">Accessories</button>
+      </nav>
+
+      <div class="flex items-center gap-3">
+        <span class="hidden rounded-full border border-black/10 px-3 py-1 text-xs text-black/70 sm:inline-block">Pakistan</span>
+        <button id="open-cart" type="button" class="flex items-center gap-2 rounded-full bg-[#171714] px-4 py-2 text-sm text-white hover:bg-black/85">
+          <span>Cart</span>
+          <span id="cart-count" class="rounded-full bg-white/15 px-2 py-0.5 text-xs">0</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="flex gap-2 overflow-x-auto border-t border-black/5 px-4 py-2 no-scrollbar md:hidden">
+      <button type="button" data-nav-category="All" class="shrink-0 rounded-full border border-black/10 px-3 py-1 text-xs">All</button>
+      <button type="button" data-nav-category="Clothing" class="shrink-0 rounded-full border border-black/10 px-3 py-1 text-xs">Clothing</button>
+      <button type="button" data-nav-category="Watches" class="shrink-0 rounded-full border border-black/10 px-3 py-1 text-xs">Watches</button>
+      <button type="button" data-nav-category="Wallets" class="shrink-0 rounded-full border border-black/10 px-3 py-1 text-xs">Wallets</button>
+      <button type="button" data-nav-category="Accessories" class="shrink-0 rounded-full border border-black/10 px-3 py-1 text-xs">Accessories</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="mx-auto max-w-6xl px-4 py-16 md:py-24">
+      <p class="text-xs uppercase tracking-[0.2em] text-[#b78c57]">Thoughtful essentials · Made for you</p>
+      <h1 class="display-font mt-3 text-4xl font-semibold tracking-tight sm:text-6xl">Everyday, elevated.</h1>
+      <p class="mt-4 max-w-xl text-base text-black/70">
+        Refined pieces for the way you live. Discover clothing, watches and accessories chosen to make a lasting impression.
+      </p>
+      <div class="mt-8">
+        <a href="#collection" class="inline-flex items-center gap-2 rounded-full bg-[#171714] px-6 py-3 text-sm font-medium text-white hover:bg-black/85">
+          <span>Shop Now</span>
+          <span>&rarr;</span>
+        </a>
+      </div>
+    </section>
+
+    <section id="collection" class="mx-auto max-w-6xl px-4 pb-20">
+      <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+        <div>
+          <p class="text-xs uppercase tracking-[0.2em] text-[#b78c57]">The collection</p>
+          <h2 class="display-font mt-1 text-3xl font-semibold">Find your everyday favourite</h2>
+          <p class="mt-2 text-sm text-black/65">Considered details. Easy-to-wear style. A little something for every day.</p>
+        </div>
+
+        <div id="category-tabs" class="flex flex-wrap gap-2">
+          <button type="button" data-category="All" class="filter-tab rounded-full bg-[#171714] px-5 py-2.5 text-sm font-medium text-white">All pieces</button>
+          <button type="button" data-category="Clothing" class="filter-tab rounded-full border border-black/10 px-5 py-2.5 text-sm text-black/65 transition hover:border-black/30">Clothing</button>
+          <button type="button" data-category="Watches" class="filter-tab rounded-full border border-black/10 px-5 py-2.5 text-sm text-black/65 transition hover:border-black/30">Watches</button>
+          <button type="button" data-category="Wallets" class="filter-tab rounded-full border border-black/10 px-5 py-2.5 text-sm text-black/65 transition hover:border-black/30">Wallets</button>
+          <button type="button" data-category="Accessories" class="filter-tab rounded-full border border-black/10 px-5 py-2.5 text-sm text-black/65 transition hover:border-black/30">Accessories</button>
+        </div>
+      </div>
+
+      <div id="product-grid" class="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4"></div>
+    </section>
+
+    <section class="border-y border-black/10 bg-white">
+      <div class="mx-auto grid max-w-6xl grid-cols-1 gap-8 px-4 py-12 text-center sm:grid-cols-3">
+        <div>
+          <div class="text-2xl">&#128666;</div>
+          <p class="mt-2 font-medium">Cash on Delivery</p>
+          <p class="text-sm text-black/60">Across Pakistan</p>
+        </div>
+        <div>
+          <div class="text-2xl">&#8635;</div>
+          <p class="mt-2 font-medium">Easy Exchange</p>
+          <p class="text-sm text-black/60">Shop with confidence</p>
+        </div>
+        <div>
+          <div class="text-2xl">&#10022;</div>
+          <p class="mt-2 font-medium">Fast Dispatch</p>
+          <p class="text-sm text-black/60">Packed with care</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bg-[#171714] text-white">
+    <div class="mx-auto grid max-w-6xl grid-cols-1 gap-8 px-4 py-14 md:grid-cols-3">
+      <div>
+        <p class="display-font text-2xl font-semibold">MUZAMMIL.</p>
+        <p class="mt-3 text-sm text-white/70">
+          Everyday essentials, thoughtfully selected. Bringing refined style to your doorstep across Pakistan.
+        </p>
+      </div>
+      <div>
+        <p class="text-sm font-semibold uppercase tracking-wider text-white/80">Get in touch</p>
+        <p class="mt-3 text-sm text-white/70">WhatsApp: 0320-8155661</p>
+        <p class="mt-1 text-sm text-white/70">Email: hello@muzammilcollection.pk</p>
+      </div>
+      <div>
+        <p class="text-sm font-semibold uppercase tracking-wider text-white/80">Follow along</p>
+        <div class="mt-3 flex gap-4 text-sm text-white/70">
+          <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="hover:text-white">Instagram</a>
+          <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" class="hover:text-white">Facebook</a>
+        </div>
+      </div>
+    </div>
+    <div class="border-t border-white/10 py-5 text-center text-xs text-white/60">
+      &copy; <span id="year"></span> Muzammil Collection. All rights reserved.
+    </div>
+  </footer>
+
+  <div id="cart-backdrop" class="drawer-backdrop fixed inset-0 z-40 bg-black/45 opacity-0 pointer-events-none"></div>
+  <aside id="cart-drawer" aria-hidden="true" class="drawer fixed right-0 top-0 z-50 flex h-full w-full max-w-md translate-x-full flex-col bg-white shadow-2xl">
+    <div class="flex items-center justify-between border-b border-black/10 px-5 py-4">
+      <div>
+        <p class="text-xs uppercase tracking-wider text-black/50">Your selection</p>
+        <h3 class="text-base font-semibold">Shopping bag <span id="drawer-count">(0)</span></h3>
+      </div>
+      <button id="close-cart" type="button" class="rounded-full px-3 py-1 text-xl text-black/70 hover:bg-black/5">&times;</button>
+    </div>
+
+    <div id="cart-items" class="flex-1 space-y-4 overflow-y-auto px-5 py-4"></div>
+
+    <div class="border-t border-black/10 px-5 py-4">
+      <div class="flex items-center justify-between text-base font-semibold">
+        <span>Total</span>
+        <span id="cart-total">Rs. 0</span>
+      </div>
+      <p class="mt-1 text-xs text-black/55">Delivery charges, if applicable, can be confirmed when we contact you.</p>
+      <button id="checkout-button" type="button" disabled class="mt-4 w-full rounded-full bg-[#171714] py-3 text-sm font-medium text-white disabled:cursor-not-allowed disabled:opacity-40">
+        Checkout via WhatsApp &rarr;
+      </button>
+    </div>
+  </aside>
+
+  <script>
+    const WHATSAPP_NUMBER = "923208155661";
+
+    const products = [
+      {
+        id: 1, name: "Essential Oxford Shirt", category: "Clothing", price: 3490,
+        image: "https://images.unsplash.com/photo-1598033129183-c4f50c736f10?auto=format&fit=crop&w=900&q=80",
+        alt: "White Oxford shirt"
+      },
+      {
+        id: 2, name: "Classic Everyday Tee", category: "Clothing", price: 1890,
+        image: "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=900&q=80",
+        alt: "Classic neutral t-shirt"
+      },
+      {
+        id: 3, name: "Heritage Dress Watch", category: "Watches", price: 8990,
+        image: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=900&q=80",
+        alt: "Minimal wristwatch"
+      },
+      {
+        id: 4, name: "Midnight Chronograph", category: "Watches", price: 10990,
+        image: "https://images.unsplash.com/photo-1524805444758-089113d48a6d?auto=format&fit=crop&w=900&q=80",
+        alt: "Dark wristwatch"
+      },
+      {
+        id: 5, name: "Leather Fold Wallet", category: "Wallets", price: 2490,
+        image: "https://images.unsplash.com/photo-1627123424574-724758594e93?auto=format&fit=crop&w=900&q=80",
+        alt: "Leather wallet"
+      },
+      {
+        id: 6, name: "Minimal Card Holder", category: "Wallets", price: 1690,
+        image: "https://images.unsplash.com/photo-1622560480654-d96214fdc887?auto=format&fit=crop&w=900&q=80",
+        alt: "Compact card holder"
+      },
+      {
+        id: 7, name: "Everyday Leather Belt", category: "Accessories", price: 2190,
+        image: "https://images.unsplash.com/photo-1624222247344-550fb8d6b9f7?auto=format&fit=crop&w=900&q=80",
+        alt: "Leather belt"
+      },
+      {
+        id: 8, name: "Classic Aviator Shades", category: "Accessories", price: 2990,
+        image: "https://images.unsplash.com/photo-1511499767150-a48a237f0083?auto=format&fit=crop&w=900&q=80",
+        alt: "Aviator sunglasses"
+      }
+    ];
+
+    const cart = new Map();
+    let activeCategory = "All";
+
+    const productGrid = document.getElementById("product-grid");
+    const cartDrawer = document.getElementById("cart-drawer");
+    const cartBackdrop = document.getElementById("cart-backdrop");
+
+    const formatPrice = (value) => `Rs. ${value.toLocaleString("en-PK")}`;
+
+    function renderProducts() {
+      const filtered = activeCategory === "All"
+        ? products
+        : products.filter(product => product.category === activeCategory);
+
+      productGrid.innerHTML = filtered.map(product => `
+        <article class="product-card overflow-hidden rounded-2xl border border-black/10 bg-white">
+          <img src="${product.image}" alt="${product.alt}" class="h-60 w-full object-cover" loading="lazy" />
+          <div class="p-4">
+            <p class="text-xs uppercase tracking-wider text-black/50">${product.category}</p>
+            <h3 class="mt-1 font-medium text-base">${product.name}</h3>
+            <p class="mt-1 text-sm font-semibold">${formatPrice(product.price)}</p>
+            <div class="mt-4 flex gap-2">
+              <button type="button" data-add="${product.id}" class="flex-1 rounded-full bg-[#171714] px-3 py-2 text-xs font-medium text-white hover:bg-black/85">
+                Add to Cart
+              </button>
+              <button type="button" data-order="${product.id}" class="rounded-full border border-black/15 px-3 py-2 text-xs font-medium hover:border-black/40">
+                Order on WhatsApp
+              </button>
+            </div>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    function setCategory(category) {
+      activeCategory = category;
+      document.querySelectorAll(".filter-tab").forEach(button => {
+        const selected = button.dataset.category === category;
+        button.className = selected
+          ? "filter-tab rounded-full bg-[#171714] px-5 py-2.5 text-sm font-medium text-white"
+          : "filter-tab rounded-full border border-black/10 px-5 py-2.5 text-sm text-black/65 transition hover:border-black/30";
+      });
+      renderProducts();
+    }
+
+    function addToCart(id) {
+      const product = products.find(item => item.id === Number(id));
+      if (!product) return;
+      const existing = cart.get(product.id);
+      cart.set(product.id, { product, quantity: existing ? existing.quantity + 1 : 1 });
+      renderCart();
+      openCart();
+    }
+
+    function changeQuantity(id, amount) {
+      const entry = cart.get(Number(id));
+      if (!entry) return;
+      entry.quantity += amount;
+      if (entry.quantity <= 0) {
+        cart.delete(entry.product.id);
+      }
+      renderCart();
+    }
+
+    function renderCart() {
+      const entries = Array.from(cart.values());
+      const count = entries.reduce((sum, entry) => sum + entry.quantity, 0);
+      const total = entries.reduce((sum, entry) => sum + entry.product.price * entry.quantity, 0);
+
+      document.getElementById("cart-count").textContent = count;
+      document.getElementById("drawer-count").textContent = `(${count})`;
+      document.getElementById("cart-total").textContent = formatPrice(total);
+      document.getElementById("checkout-button").disabled = entries.length === 0;
+
+      if (entries.length === 0) {
+        document.getElementById("cart-items").innerHTML = `
+          <div class="py-12 text-center">
+            <div class="text-3xl">&#128717;</div>
+            <p class="mt-3 font-medium">Your bag is empty</p>
+            <p class="mt-1 text-sm text-black/60">Add a few favourites to get started.</p>
+            <button id="continue-shopping" type="button" class="mt-5 rounded-full border border-black/15 px-5 py-2 text-sm">
+              Continue shopping
+            </button>
+          </div>
+        `;
+        document.getElementById("continue-shopping").addEventListener("click", closeCart);
+        return;
+      }
+
+      document.getElementById("cart-items").innerHTML = entries.map(({ product, quantity }) => `
+        <div class="flex items-center justify-between gap-3 rounded-xl border border-black/10 p-3">
+          <div class="min-w-0">
+            <p class="truncate text-sm font-medium">${product.name}</p>
+            <p class="text-xs text-black/55">${formatPrice(product.price)} each</p>
+            <div class="mt-2 flex items-center gap-2">
+              <button type="button" data-quantity="${product.id}" data-change="-1" class="h-6 w-6 rounded-full border border-black/15 text-xs">&minus;</button>
+              <span class="text-xs font-medium">${quantity}</span>
+              <button type="button" data-quantity="${product.id}" data-change="1" class="h-6 w-6 rounded-full border border-black/15 text-xs">+</button>
+            </div>
+          </div>
+          <p class="text-sm font-semibold">${formatPrice(product.price * quantity)}</p>
+        </div>
+      `).join("");
+    }
+
+    function openCart() {
+      cartBackdrop.classList.remove("pointer-events-none", "opacity-0");
+      cartBackdrop.classList.add("opacity-100");
+      cartDrawer.classList.remove("translate-x-full");
+      cartDrawer.setAttribute("aria-hidden", "false");
+      document.body.classList.add("overflow-hidden");
+    }
+
+    function closeCart() {
+      cartBackdrop.classList.add("pointer-events-none", "opacity-0");
+      cartBackdrop.classList.remove("opacity-100");
+      cartDrawer.classList.add("translate-x-full");
+      cartDrawer.setAttribute("aria-hidden", "true");
+      document.body.classList.remove("overflow-hidden");
+    }
+
+    function openWhatsApp(message) {
+      const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+      window.open(url, "_blank", "noopener,noreferrer");
+    }
+
+    function checkoutViaWhatsApp() {
+      const entries = Array.from(cart.values());
+      if (entries.length === 0) return;
+
+      const total = entries.reduce((sum, entry) => sum + entry.product.price * entry.quantity, 0);
+      const orderLines = entries.map(({ product, quantity }) =>
+        `• ${product.name} × ${quantity} — ${formatPrice(product.price * quantity)}`
+      ).join("\n");
+
+      const message = [
+        "Assalam-o-alaikum! I'd like to place an order:",
+        "",
+        orderLines,
+        "",
+        `Total: ${formatPrice(total)}`,
+        "",
+        "Please share your details:",
+        "Name:",
+        "Phone:",
+        "City / complete delivery address:"
+      ].join("\n");
+
+      openWhatsApp(message);
+    }
+
+    document.getElementById("category-tabs").addEventListener("click", event => {
+      const button = event.target.closest("[data-category]");
+      if (button) setCategory(button.dataset.category);
+    });
+
+    document.querySelectorAll("[data-nav-category]").forEach(link => {
+      link.addEventListener("click", () => {
+        setCategory(link.dataset.navCategory);
+        document.getElementById("collection").scrollIntoView({ behavior: "smooth" });
+      });
+    });
+
+    productGrid.addEventListener("click", event => {
+      const addButton = event.target.closest("[data-add]");
+      const orderButton = event.target.closest("[data-order]");
+
+      if (addButton) addToCart(addButton.dataset.add);
+      if (orderButton) {
+        const product = products.find(item => item.id === Number(orderButton.dataset.order));
+        if (product) {
+          openWhatsApp(`Assalam-o-alaikum! I'd like to order:\n\n${product.name} — ${formatPrice(product.price)}\n\nName:\nPhone:\nCity / complete delivery address:`);
+        }
+      }
+    });
+
+    document.getElementById("cart-items").addEventListener("click", event => {
+      const button = event.target.closest("[data-quantity]");
+      if (button) changeQuantity(button.dataset.quantity, Number(button.dataset.change));
+    });
+
+    document.getElementById("open-cart").addEventListener("click", openCart);
+    document.getElementById("close-cart").addEventListener("click", closeCart);
+    document.getElementById("checkout-button").addEventListener("click", checkoutViaWhatsApp);
+    cartBackdrop.addEventListener("click", closeCart);
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape") closeCart();
+    });
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+    renderProducts();
+    renderCart();
+  </script>
+</body>
+</html>
