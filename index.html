@@ -120,8 +120,9 @@
       <div>
         <p class="text-sm font-semibold uppercase tracking-wider text-white/80">Get in touch</p>
         <p class="mt-3 text-sm text-white/70">WhatsApp: 0320-8155661</p>
-        <p class="mt-1 text-sm text-white/70">Email: </<a href="mailto:Muzammilrajput230@gmail.com">Muzammilrajput230@gmail.com</a>
-          p>
+        <p class="mt-1 text-sm text-white/70">
+          Email: <a href="mailto:Muzammilrajput230@gmail.com" class="underline hover:text-white">Muzammilrajput230@gmail.com</a>
+        </p>
       </div>
       <div>
         <p class="text-sm font-semibold uppercase tracking-wider text-white/80">Follow along</p>
@@ -153,7 +154,7 @@
         <span>Total</span>
         <span id="cart-total">Rs. 0</span>
       </div>
-      <p class="mt-1 text-xs text-black/55">Delivery charges, if applicable, can be confirmed when we contact you.</p>
+      <p class="mt-1 text-xs text-black/55">Free Delivery included on the J. Perfume Bundle.</p>
       <button id="checkout-button" type="button" disabled class="mt-4 w-full rounded-full bg-[#171714] py-3 text-sm font-medium text-white disabled:cursor-not-allowed disabled:opacity-40">
         Checkout via WhatsApp &rarr;
       </button>
@@ -165,20 +166,17 @@
 
     const products = [
       {
-    {
-  id: "perfume-bundle-1",
-  name: "J. Perfume Bundle (Janan + Zarar + Free Essence)",
-  category: "Accessories",
-  price: 1800,
-  delivery: "Free Delivery",
-  image: "./IMG-20260614-WA0309.jpg",
-  whatsapp: "0320-8155661",
-  email: "Muzammilrajput230@gmail.com",
-  description: "Buy 2 Get 1 Free bundle: Janan Gold Edition, Zarar For Men, and free Essence 100ml. Price Rs. 1,800 with Free Delivery."
+        id: "perfume-bundle-1",
+        name: "J. Perfume Bundle (Janan + Zarar + Free Essence)",
+        category: "Accessories",
+        price: 1800,
+        delivery: "Free Delivery",
+        image: "./IMG-20260614-WA0309.jpg",
+        alt: "J. Perfume Bundle with Janan, Zarar, and free Essence",
+        description: "Buy 2 Get 1 Free bundle: Janan Gold Edition, Zarar For Men, and free Essence 100ml. Free Delivery."
       }
-      
-        }
-          
+    ];
+
     const cart = new Map();
     let activeCategory = "All";
 
@@ -193,13 +191,22 @@
         ? products
         : products.filter(product => product.category === activeCategory);
 
+      if (filtered.length === 0) {
+        productGrid.innerHTML = `<p class="col-span-full text-sm text-black/60">No items in this category yet.</p>`;
+        return;
+      }
+
       productGrid.innerHTML = filtered.map(product => `
         <article class="product-card overflow-hidden rounded-2xl border border-black/10 bg-white">
-          <img src="${product.image}" alt="${product.alt}" class="h-60 w-full object-cover" loading="lazy" />
+          <img src="${product.image}" alt="${product.alt || product.name}" class="h-60 w-full object-cover" loading="lazy" />
           <div class="p-4">
-            <p class="text-xs uppercase tracking-wider text-black/50">${product.category}</p>
-            <h3 class="mt-1 font-medium text-base">${product.name}</h3>
-            <p class="mt-1 text-sm font-semibold">${formatPrice(product.price)}</p>
+            <div class="flex items-center justify-between gap-2">
+              <p class="text-xs uppercase tracking-wider text-black/50">${product.category}</p>
+              ${product.delivery ? `<span class="rounded-full bg-emerald-50 px-2.5 py-0.5 text-[11px] font-medium text-emerald-700">${product.delivery}</span>` : ""}
+            </div>
+            <h3 class="mt-1 text-base font-medium">${product.name}</h3>
+            ${product.description ? `<p class="mt-1 text-xs leading-relaxed text-black/65">${product.description}</p>` : ""}
+            <p class="mt-2 text-sm font-semibold">${formatPrice(product.price)}</p>
             <div class="mt-4 flex gap-2">
               <button type="button" data-add="${product.id}" class="flex-1 rounded-full bg-[#171714] px-3 py-2 text-xs font-medium text-white hover:bg-black/85">
                 Add to Cart
@@ -225,7 +232,7 @@
     }
 
     function addToCart(id) {
-      const product = products.find(item => item.id === Number(id));
+      const product = products.find(item => String(item.id) === String(id));
       if (!product) return;
       const existing = cart.get(product.id);
       cart.set(product.id, { product, quantity: existing ? existing.quantity + 1 : 1 });
@@ -234,7 +241,7 @@
     }
 
     function changeQuantity(id, amount) {
-      const entry = cart.get(Number(id));
+      const entry = cart.get(String(id));
       if (!entry) return;
       entry.quantity += amount;
       if (entry.quantity <= 0) {
@@ -272,7 +279,7 @@
         <div class="flex items-center justify-between gap-3 rounded-xl border border-black/10 p-3">
           <div class="min-w-0">
             <p class="truncate text-sm font-medium">${product.name}</p>
-            <p class="text-xs text-black/55">${formatPrice(product.price)} each</p>
+            <p class="text-xs text-black/55">${formatPrice(product.price)} each${product.delivery ? ` · ${product.delivery}` : ""}</p>
             <div class="mt-2 flex items-center gap-2">
               <button type="button" data-quantity="${product.id}" data-change="-1" class="h-6 w-6 rounded-full border border-black/15 text-xs">&minus;</button>
               <span class="text-xs font-medium">${quantity}</span>
@@ -348,9 +355,9 @@
 
       if (addButton) addToCart(addButton.dataset.add);
       if (orderButton) {
-        const product = products.find(item => item.id === Number(orderButton.dataset.order));
+        const product = products.find(item => String(item.id) === String(orderButton.dataset.order));
         if (product) {
-          openWhatsApp(`Assalam-o-alaikum! I'd like to order:\n\n${product.name} — ${formatPrice(product.price)}\n\nName:\nPhone:\nCity / complete delivery address:`);
+          openWhatsApp(`Assalam-o-alaikum! I'd like to order:\n\n${product.name} — ${formatPrice(product.price)} (${product.delivery || "COD"})\n\nName:\nPhone:\nCity / complete delivery address:`);
         }
       }
     });
