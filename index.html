@@ -154,7 +154,7 @@
         <span>Total</span>
         <span id="cart-total">Rs. 0</span>
       </div>
-      <p class="mt-1 text-xs text-black/55">Free Delivery included on the J. Perfume Bundle.</p>
+      <p class="mt-1 text-xs text-black/55">Free Delivery included on featured bundles.</p>
       <button id="checkout-button" type="button" disabled class="mt-4 w-full rounded-full bg-[#171714] py-3 text-sm font-medium text-white disabled:cursor-not-allowed disabled:opacity-40">
         Checkout via WhatsApp &rarr;
       </button>
@@ -174,19 +174,18 @@
         image: "./IMG-20260614-WA0309.jpg",
         alt: "J. Perfume Bundle with Janan, Zarar, and free Essence",
         description: "Buy 2 Get 1 Free bundle: Janan Gold Edition, Zarar For Men, and free Essence 100ml. Free Delivery."
+      },
+      {
+        id: "electric-faucet-1",
+        name: "Instant Electric Water Heater Faucet (LED Display)",
+        category: "Accessories",
+        price: 3000,
+        delivery: "Free Delivery",
+        image: "./IMG-20261215-WA0075.jpg",
+        alt: "Instant electric heating water faucet with digital temperature display",
+        description: "Instant hot water tap with LED temperature display. Easy installation for kitchen & bathroom. Free Delivery."
       }
-    ]; ,
-{
-  id: "electric-faucet-1",
-  name: "Instant Electric Water Heater Faucet (LED Display)",
-  category: "Accessories",
-  price: 3000, // 
-  delivery: "Free Delivery",
-  image: "./IMG-20261215-WA0075.jpg",
-  alt: "Instant electric heating water faucet with digital temperature display",
-  description: "Instant hot water tap with LED temperature display. Easy installation for kitchen & bathroom."
-}
-    
+    ];
 
     const cart = new Map();
     let activeCategory = "All";
@@ -196,6 +195,12 @@
     const cartBackdrop = document.getElementById("cart-backdrop");
 
     const formatPrice = (value) => `Rs. ${value.toLocaleString("en-PK")}`;
+
+    function getSourceTag() {
+      const params = new URLSearchParams(window.location.search);
+      const src = params.get("utm_source");
+      return src ? ` (Source: ${src})` : "";
+    }
 
     function renderProducts() {
       const filtered = activeCategory === "All"
@@ -333,7 +338,7 @@
       ).join("\n");
 
       const message = [
-        "Assalam-o-alaikum! I'd like to place an order:",
+        `Assalam-o-alaikum! I'd like to place an order${getSourceTag()}:`,
         "",
         orderLines,
         "",
@@ -368,7 +373,7 @@
       if (orderButton) {
         const product = products.find(item => String(item.id) === String(orderButton.dataset.order));
         if (product) {
-          openWhatsApp(`Assalam-o-alaikum! I'd like to order:\n\n${product.name} — ${formatPrice(product.price)} (${product.delivery || "COD"})\n\nName:\nPhone:\nCity / complete delivery address:`);
+          openWhatsApp(`Assalam-o-alaikum! I'd like to order${getSourceTag()}:\n\n${product.name} — ${formatPrice(product.price)} (${product.delivery || "COD"})\n\nName:\nPhone:\nCity / complete delivery address:`);
         }
       }
     });
